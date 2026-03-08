@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Guide - 1-dars: Guruh bilan ishlash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .code-container { background: #000; border-radius: 8px; padding: 1rem; padding-top: 3.5rem; font-family: 'Fira Code', monospace; position: relative; border: 1px solid #334155; overflow-x: auto; margin-bottom: 1rem; }
+        .code-header { position: absolute; top: 0; left: 0; right: 0; padding: 8px 16px; background: #1E293B; border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid #334155; }
+        .code-header-left { display: flex; gap: 6px; align-items: center; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .copy-btn { color: #888; cursor: pointer; transition: 0.2s; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: 'Montserrat', sans-serif;}
+        .copy-btn:hover { color: #00D1D1; background: rgba(0, 209, 209, 0.1); }
+
+        /* Syntax Highlighting & Strict Scroll */
+        pre { color: #abb2bf; overflow-x: auto; white-space: pre !important; font-size: 13px; font-family: 'Fira Code', monospace; display: block; width: 100%; margin: 0; padding-bottom: 8px;}
+        .c-kw { color: #c678dd; } .c-fn { color: #61afef; } .c-st { color: #98c379; }
+        .c-vr { color: #e06c75; } .c-cm { color: #5c6370; font-style: italic; } .c-nu { color: #d19a66; } .c-op { color: #56b6c2; }
+        .highlight-box { background: rgba(0, 209, 209, 0.1); border-left: 3px solid #00D1D1; padding: 2px 8px; margin-left: -8px; display: block; min-width: max-content; box-sizing: border-box; }
+
+        ::-webkit-scrollbar { width: 6px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+
+        .pdp-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; border: 1px solid rgba(0, 209, 209, 0.2); letter-spacing: 0.5px; }
+        .teacher-tip { background: rgba(234, 179, 8, 0.1); border-left: 4px solid #eab308; padding: 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-pdp-cyan flex items-center justify-center text-pdp-cyan shadow-[0_0_10px_rgba(0,209,209,0.2)]">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Teacher<span class="text-orange-400">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">1-dars: Guruh bilan ishlash</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="pdp-cyan font-bold text-[10px] uppercase tracking-tighter">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-pdp-cyan rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)]">
+                <div class="w-6 h-3 bg-slate-900 rounded-full flex items-center justify-center gap-1">
+                    <span class="pdp-cyan text-[8px] font-bold">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Objective Section -->
+        <section class="mb-12 bg-gradient-to-br from-slate-800 to-slate-900 p-6 md:p-8 rounded-2xl border border-pdp-cyan/20 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 text-9xl text-slate-700 opacity-20"><i class="fas fa-bullseye"></i></div>
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-pdp-cyan"></i> Darsning maqsadi
+            </h2>
+            <p class="text-sm text-gray-300 mb-6 leading-relaxed relative z-10 max-w-2xl">Ushbu darsda o'quvchilar botlarni shaxsiy chat va guruhlarda ishlashini farqlashni (Filters), guruhdagi voqealarni tutib olishni va qorovul bot hamda moderator botlarni yaratishni o'rganadilar.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400 relative z-10">
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Guruh va shaxsiy chat uchun papkalar strukturasini to'g'ri qurish.</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Custom filterlar (IsPrivate, AdminFilter) yaratish va ulash.</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Guruhga odam qo'shilishi/chiqishini (Events) boshqarish.</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Logging kutubxonasi yordamida bot ishini terminalda kuzatish.</span></div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Uyga vazifa -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:00 - 00:10 (10 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-blue-400 font-bold text-sm bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">
+                            <i class="fas fa-tasks"></i> 1-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Uyga vazifani tekshirish</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        O'quvchilarning oldingi darsdagi bilimlari va yozgan botlarini qisqacha ko'zdan kechiring. Xatoliklarni birgalikda tahlil qiling.
+                    </p>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 mb-4">
+                        <ul class="space-y-3 text-sm text-gray-300 list-none">
+                            <li class="flex items-center gap-3"><i class="fas fa-terminal text-blue-400"></i> Dastur xatosiz ishga tushayotganini tekshiring.</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-code text-green-400"></i> Oldingi loyihalardagi routerlar ulanganini so'rang.</li>
+                        </ul>
+                    </div>
+                    <div class="teacher-tip">
+                        <h4 class="text-yellow-500 font-bold text-sm mb-1"><i class="fas fa-lightbulb"></i> O'qituvchi uchun maslahat:</h4>
+                        <p class="text-xs text-yellow-200/80">Kodni juda toza yozgan bitta yoki ikkita o'quvchining ishini katta ekranga chiqarib hammaga namuna sifatida ko'rsating. Bu darsning boshlanishi uchun yaxshi motivatsiya beradi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Slide bo'yicha mavzu -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-pdp-cyan shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:10 - 00:50 (40 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-pdp-cyan font-bold text-sm bg-pdp-cyan/10 px-4 py-1.5 rounded-full border border-pdp-cyan/20">
+                            <i class="fas fa-chalkboard"></i> 2-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Slayd bo'yicha mavzuni o'tish</h3>
+
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Mavzuni tushuntirishni guruhlardagi "qorovul bot"lar nima ish qilishi va ularning nega kerakligini so'rashdan boshlang (masalan: reklamalarni tozalash, so'kinganlarni ban qilish).
+                    </p>
+
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 mb-6">
+                        <h4 class="font-bold text-white mb-2"><i class="fas fa-folder text-yellow-500 mr-2"></i> Loyiha strukturasi muhim!</h4>
+                        <p class="text-xs text-gray-400">O'quvchilarga <code>handler</code> papkasini qanday qilib <code>groups</code> (guruh uchun) va <code>users</code> (shaxsiy chat uchun) larga ajratish kerakligini doskada yoki terminalda ko'rsatib bering.</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-md font-bold text-white mb-2">IsPrivate filtri (filters/private_chat.py)</h4>
+                        <p class="text-xs text-gray-400 mb-3">Bot guruhga qo'shilganda har kim /start bossa guruh to'lib ketishini aytib, bu muammoni <b>Filtre</b> yordamida yechishni tushuntiring.</p>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <div class="code-header-left"><div class="dot bg-red-500"></div><div class="dot bg-yellow-500"></div><div class="dot bg-green-500"></div><span class="text-[11px] text-gray-400 font-mono ml-2">filters/private_chat.py</span></div>
+                                <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Nusxa olish</div>
+                            </div>
+<pre><span class="c-kw">from</span> aiogram <span class="c-kw">import</span> types
+<span class="c-kw">from</span> aiogram.filters <span class="c-kw">import</span> BaseFilter
+<span class="c-kw">from</span> aiogram.enums <span class="c-kw">import</span> ChatType
+
+<span class="c-kw">class</span> <span class="c-fn">IsPrivate</span>(BaseFilter):
+    <span class="c-kw">async def</span> <span class="c-fn">__call__</span>(<span class="c-vr">self</span>, <span class="c-vr">message</span>: types.Message):
+<span class="highlight-box">        <span class="c-cm"># Chat turi faqat "PRIVATE" bo'lsa ishlaydi</span></span>
+        <span class="c-kw">return</span> <span class="c-vr">message</span>.<span class="c-vr">chat</span>.<span class="c-vr">type</span> <span class="c-op">==</span> <span class="c-vr">ChatType</span>.<span class="c-vr">PRIVATE</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="teacher-tip">
+                        <p class="text-xs text-yellow-200/80"><b>O'qituvchi uchun eslatma:</b> O'quvchilarga botni guruhga qo'shgach unga <b>Adminlik huquqini</b> berish esdan chiqmasligini qayta-qayta uqtiring. Aks holda bot guruh xabarlarini o'qiy olmaydi va o'chira olmaydi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREAK -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-400"></div>
+                <div class="bg-gradient-to-r from-orange-500/10 to-orange-500/5 border border-orange-500/20 p-5 rounded-2xl flex items-center justify-between shadow-[0_0_15px_rgba(249,115,22,0.05)]">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-xl text-orange-400"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-orange-300 uppercase tracking-widest">Tanaffus</span>
+                            <span class="text-xs text-orange-400/60">Qisqa tanaffus (Miyani dam oldirish uchun)</span>
+                        </div>
+                    </div>
+                    <span class="text-sm px-4 py-1.5 bg-orange-500/20 rounded-lg text-orange-400 font-bold tracking-widest border border-orange-500/30">00:50 - 00:55</span>
+                </div>
+            </div>
+
+            <!-- STEP 3: Mavzuni qolgani -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-purple-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-purple-500 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2 bg-purple-500/10 text-purple-400 border-purple-500/30"><i class="far fa-clock"></i> 00:55 - 01:30 (35 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-purple-400 font-bold text-sm bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">
+                            <i class="fas fa-layer-group"></i> 3-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Mavzuning qolganini tushuntirish</h3>
+
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Bu qismda guruh voqealarini boshqarishni, ya'ni odam qo'shilishi va chiqib ketishiga javob beradigan Moderator Bot yasashni o'rgatasiz.
+                    </p>
+
+                    <div class="code-container mb-6">
+                        <div class="code-header">
+                            <div class="code-header-left"><div class="dot bg-purple-500"></div><span class="text-[11px] text-gray-400 font-mono ml-2">handler/groups/member.py</span></div>
+                            <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Nusxa olish</div>
+                        </div>
+<pre><span class="c-kw">from</span> aiogram <span class="c-kw">import</span> F, types
+
+<span class="c-cm"># Guruhga yangi a'zo qo'shilganda</span>
+<span class="c-op">@</span><span class="c-vr">router</span>.<span class="c-fn">message</span>(F.new_chat_members)
+<span class="c-kw">async def</span> <span class="c-fn">new_member</span>(<span class="c-vr">message</span>: types.Message):
+<span class="highlight-box">    <span class="c-kw">for</span> <span class="c-vr">user</span> <span class="c-kw">in</span> <span class="c-vr">message</span>.<span class="c-vr">new_chat_members</span>:</span>
+        <span class="c-kw">await</span> <span class="c-vr">message</span>.<span class="c-fn">answer</span>(<span class="c-st">f"Xush kelibsiz, </span><span class="c-op">{</span><span class="c-vr">user</span>.<span class="c-vr">full_name</span><span class="c-op">}</span><span class="c-st">!"</span>)</pre>
+                    </div>
+
+                    <h4 class="text-md font-bold text-red-400 mb-3"><i class="fas fa-user-shield mr-2"></i> AdminFilter va Logging</h4>
+                    <p class="text-sm text-gray-400 mb-3 leading-relaxed">
+                        Guruhning sozlamalarini (/settings kabi komandalarni) faqatgina adminlar bosishi kerakligi mantiqan tushuntiriladi va buning uchun maxsus <code>AdminFilter</code> klassi yoziladi.
+                    </p>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Dars so'ngida <b>Logging</b> kutubxonasi yordamida dastur ishlashini diagnostika qilishni qisqacha yoritib o'ting. (Buning natijasi vizual terminalda qanday ko'rinishini tushuntiring).
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 4: Uyga vazifa tushuntirish -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pink-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-t-4 border-pink-500 bg-gradient-to-b from-pink-500/5 to-transparent shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge bg-pink-500/10 text-pink-400 border-pink-500/30"><i class="far fa-clock"></i> 01:30 - Dars yakuni</span>
+                        <div class="flex items-center gap-2 text-pink-400 font-bold text-sm bg-pink-400/10 px-4 py-1.5 rounded-full border border-pink-400/20">
+                            <i class="fas fa-home"></i> 4-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Uyga vazifani berish va tushuntirish</h3>
+
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700 mb-6 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-inner">
+                        <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center border-2 border-orange-500 shrink-0">
+                            <i class="fas fa-tasks text-2xl text-orange-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-2">Asosiy vazifalar:</h4>
+                            <ol class="text-sm text-gray-400 leading-relaxed list-decimal ml-4 marker:font-bold marker:text-orange-400 space-y-2">
+                                <li>Darsda yozilgan kodlarni slayd orqali mustaqil ravishda qaytadan tahlil qilib chiqish.</li>
+                                <li>Guruhga reklama xabar kelganda, uni tutib olib <b>taqiqlaydigan (o'chiradigan)</b> qorovul bot qilish.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                        <h5 class="font-bold text-gray-200 text-sm mb-3"><i class="fas fa-star text-yellow-400 mr-2"></i> Extra Homework (Kuchlilar uchun):</h5>
+                        <ul class="text-xs text-gray-400 space-y-3">
+                            <li class="flex items-start gap-2"><i class="fas fa-angle-right text-pdp-cyan mt-1"></i> <span><b>Adminlarni chaqirish:</b> Kimdir <code>@admin</code> deb yozsa, guruhdagi adminlarni tag qilib chaqirib beradigan kod.</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-angle-right text-pdp-cyan mt-1"></i> <span><b>Avto-ban tizimi:</b> Foydalanuvchi qoidalarni ustma-ust 3 marta buzsa, uni avtomatik <code>ban</code> qiladigan mantiq. (Sanoqni saqlab borish kerak)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+                        <p class="text-sm text-blue-300 bg-blue-500/10 inline-block px-4 py-2 rounded-lg border border-blue-500/20 font-medium"><i class="fas fa-smile-beam mr-2"></i> O'quvchilar bilan ijobiy xayrlashing. Ularga kodlarni tushunmasa savol so'rashdan tortinmaslikni uqtiring!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 text-xs border-t border-slate-800 bg-slate-900/50">
+        <p class="font-bold tracking-widest">&copy; 2026 PDP JUNIOR | ACADEMIC DEPARTMENT</p>
+        <p class="mt-2 text-[10px] text-gray-600">Bu qo'llanma o'qituvchilarning darsni sifatli olib borishi uchun maxsus tayyorlangan.</p>
+    </footer>
+
+    <script>
+        async function copyCode(btn) {
+            const container = btn.closest('.code-container');
+            const pre = container.querySelector('pre');
+            const text = pre.innerText;
+
+            try {
+                // Zamonaviy Clipboard API
+                await navigator.clipboard.writeText(text);
+
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check text-green-400"></i> Nusxalandi';
+                btn.classList.add('text-green-400');
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('text-green-400');
+                }, 2000);
+            } catch (err) {
+                console.error('Nusxalashda xatolik:', err);
+            }
+        }
+    </script>
+</body>
+</html>
